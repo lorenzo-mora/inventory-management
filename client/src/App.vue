@@ -22,6 +22,9 @@
           <router-link to="/demand" :class="{ active: $route.path === '/demand' }">
             {{ t('nav.demandForecast') }}
           </router-link>
+          <router-link to="/restocking" :class="{ active: $route.path === '/restocking' }">
+            {{ t('nav.restocking') }}
+          </router-link>
           <router-link to="/reports" :class="{ active: $route.path === '/reports' }">
             Reports
           </router-link>
@@ -244,6 +247,28 @@ body {
   border-radius: 6px;
   transition: all 0.2s ease;
   position: relative;
+  white-space: nowrap;
+}
+
+/* Seven tabs plus logo, language switcher and profile menu do not fit at laptop widths
+   with the default spacing, so tighten the nav and drop the logo subtitle. */
+@media (max-width: 1440px) {
+  .nav-container {
+    padding: 0 1.5rem;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .nav-tabs {
+    gap: 0.125rem;
+  }
+
+  .nav-tabs a {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.875rem;
+  }
 }
 
 .nav-tabs a:hover {

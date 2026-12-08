@@ -12,6 +12,15 @@ server_path = Path(__file__).parent.parent.parent / "server"
 sys.path.insert(0, str(server_path))
 
 from main import app
+from mock_data import restocking_orders
+
+
+@pytest.fixture(autouse=True)
+def clear_restocking_orders():
+    """Reset submitted restocking orders, since the in-memory list is shared across the test session."""
+    restocking_orders.clear()
+    yield
+    restocking_orders.clear()
 
 
 @pytest.fixture

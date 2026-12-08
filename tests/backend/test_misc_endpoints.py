@@ -21,6 +21,8 @@ class TestDemandEndpoints:
             assert "id" in forecast
             assert "item_sku" in forecast
             assert "item_name" in forecast
+            assert "category" in forecast
+            assert "unit_cost" in forecast
             assert "current_demand" in forecast
             assert "forecasted_demand" in forecast
             assert "trend" in forecast
